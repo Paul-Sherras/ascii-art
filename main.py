@@ -24,4 +24,16 @@ for x in range(len(pixel_matrix)):
         luminosity_row.append((pixel[0] + pixel[1] + pixel[2]) / 3)
     luminosity_matrix.append(luminosity_row)
 
-print(luminosity_matrix)
+char = "`^\",:;Il!i~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$"
+max_index = len(char) - 1
+
+ascii_matrix = []
+for x in range(len(luminosity_matrix)):
+    ascii_row = []
+    for y in range(len(luminosity_matrix[x])):
+        index = int((luminosity_matrix[x][y] / 255) * max_index)
+        ascii_row.append(char[index])
+    ascii_matrix.append(ascii_row)
+
+for row in ascii_matrix:
+    print("".join(row))
