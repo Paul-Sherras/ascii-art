@@ -1,22 +1,24 @@
 from PIL import Image
-im = Image.open("character-front-frame-01.webp")
-print("Successfully loaded image")
 
-print(f"Image size {im.size[0]} x {im.size[1]}")
-print(im.format, im.size, im.mode)
+im = Image.open("character-front-frame-01.webp").convert("RGB")
+print("Successfully loaded image")
+print(f"Original size: {im.size[0]} x {im.size[1]}")
+
+target_width = 100
+aspect_ratio = im.size[1] / im.size[0]
+target_height = int(target_width * aspect_ratio * 0.55)
+im = im.resize((target_width, target_height))
+
+print(f"Resized to: {im.size[0]} x {im.size[1]}")
 
 pixel_matrix = []
-
 for y in range(im.size[1]):
     row = []
     for x in range(im.size[0]):
         row.append(im.getpixel((x, y)))
     pixel_matrix.append(row)
 
-print("Iterating through luminsoity:")
-
 luminosity_matrix = []
-
 for x in range(len(pixel_matrix)):
     luminosity_row = []
     for y in range(len(pixel_matrix[x])):
