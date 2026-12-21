@@ -13,4 +13,15 @@ for y in range(im.size[1]):
         row.append(im.getpixel((x, y)))
     pixel_matrix.append(row)
 
-print(pixel_matrix)
+print("Iterating through luminsoity:")
+
+luminosity_matrix = []
+
+for x in range(len(pixel_matrix)):
+    luminosity_row = []
+    for y in range(len(pixel_matrix[x])):
+        pixel = pixel_matrix[x][y]
+        luminosity_row.append((pixel[0] + pixel[1] + pixel[2]) / 3)
+    luminosity_matrix.append(luminosity_row)
+
+print(luminosity_matrix)
